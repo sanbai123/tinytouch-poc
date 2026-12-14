@@ -10,7 +10,7 @@ on:
   workflow_run:
     workflows: [CI]
     types: [completed]
-    branches: [main]
+    # branches: [main]  # temporarily removed to verify the downstream chain
   workflow_dispatch:
     inputs:
       tag:
