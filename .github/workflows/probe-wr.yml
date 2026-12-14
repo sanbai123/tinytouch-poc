@@ -1,0 +1,13 @@
+name: Probe WR
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: workflow_run payload
+        run: |
+          echo "PROBE_WR_FIRED event=${{ github.event.workflow_run.event }} head_branch=${{ github.event.workflow_run.head_branch }} head_repo=${{ github.event.workflow_run.head_repository.full_name }} head_sha=${{ github.event.workflow_run.head_sha }} conclusion=${{ github.event.workflow_run.conclusion }} run_id=${{ github.event.workflow_run.id }} pull_requests=${{ toJSON(github.event.workflow_run.pull_requests) }}"
