@@ -40,6 +40,7 @@ jobs:
           ref: ${{ inputs.tag || github.event.workflow_run.head_sha }}
           fetch-depth: 0
           persist-credentials: false
+          allow-unsafe-pr-checkout: true
       - name: PoC context marker
         run: |
           echo "POC_VALIDATE_CTX event=$GITHUB_EVENT_NAME checked_out=$(git rev-parse HEAD)"
@@ -82,6 +83,7 @@ jobs:
         with:
           ref: ${{ needs.validate.outputs.commit }}
           persist-credentials: false
+          allow-unsafe-pr-checkout: true
       - name: PoC checkout marker
         run: |
           echo "POC_FIRMWARE_CTX checked_out=$(git rev-parse HEAD) version=$(tr -d '[:space:]' < VERSION)"
@@ -109,6 +111,7 @@ jobs:
         with:
           ref: ${{ needs.validate.outputs.commit }}
           persist-credentials: false
+          allow-unsafe-pr-checkout: true
       - name: PoC checkout marker
         run: |
           echo "POC_CLI_CTX checked_out=$(git rev-parse HEAD) version=$(tr -d '[:space:]' < VERSION)"
@@ -135,6 +138,7 @@ jobs:
         with:
           ref: ${{ needs.validate.outputs.commit }}
           persist-credentials: false
+          allow-unsafe-pr-checkout: true
       - name: PoC publish marker and token write check
         env:
           GH_TOKEN: ${{ github.token }}
